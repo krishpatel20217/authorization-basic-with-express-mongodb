@@ -1,0 +1,30 @@
+doing the same things but in proper ways
+so made app.js,server.js,DB>db.js,modules>user.module.js
+but now instead of making apis in app.js we did make
+
+router>auth.routes.js
+
+const express = require("express");
+const authController = require("../controllers/auth.controller")
+const router = express.Router();
+router.post("/register",authController.registerUser)
+module.exports = router;
+
+and made controllers>auth.controller.js
+
+const userModel = require("../models/user.model")
+async function registerUser(req,res){
+    const{username,email,password}=req.body;
+    const user= await userModel.create({
+        username,email,password
+    })}
+module.exports={registerUser};
+
+and requiring it in app.js
+
+const express = require('express');
+const authRoutes = require('./routes/auth.routes')
+const app = express();
+app.use(express.json());
+app.use("/api/auth",authRoutes)
+module.exports = app;
